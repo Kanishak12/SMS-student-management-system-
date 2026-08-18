@@ -1,23 +1,20 @@
 from pymongo import MongoClient
 
 
-# ---------------- CONNECT TO MONGODB ----------------
+
 
 client = MongoClient("mongodb://localhost:27017/")
 
-# Create/Select Database
+
 db = client["student_database"]
 
-# Create/Select Collection
+
 students = db["students"]
 try:
     client.admin.command("ping")
     print("MongoDB connected successfully!")
 except Exception as e:
     print("MongoDB connection failed:", e)
-
-
-# ---------------- CALCULATE GRADE ----------------
 
 def calculate_grade(percentage):
 
@@ -34,14 +31,10 @@ def calculate_grade(percentage):
     else:
         return "F"
 
-
-# ---------------- ADD STUDENT ----------------
-
 def add_student():
 
     roll_no = int(input("Enter Roll Number: "))
 
-    # Check if student already exists
     existing_student = students.find_one({"roll_no": roll_no})
 
     if existing_student:
@@ -87,14 +80,11 @@ def add_student():
     print("Percentage:", percentage)
     print("Grade:", grade)
 
-
-# ---------------- DISPLAY STUDENTS ----------------
-
 def display_students():
 
     student_list = students.find()
 
-    print("\n========== ALL STUDENTS ==========")
+    print("\n ALL STUDENTS ")
 
     found = False
 
@@ -117,9 +107,6 @@ def display_students():
     if not found:
         print("No students found.")
 
-
-# ---------------- SEARCH STUDENT ----------------
-
 def search_student():
 
     roll_no = int(input("Enter Roll Number: "))
@@ -128,7 +115,7 @@ def search_student():
 
     if student:
 
-        print("\n========== STUDENT DETAILS ==========")
+        print("\nSTUDENT DETAILS")
 
         print("Roll Number:", student["roll_no"])
         print("Name:", student["name"])
@@ -144,9 +131,6 @@ def search_student():
 
     else:
         print("Student not found!")
-
-
-# ---------------- UPDATE STUDENT ----------------
 
 def update_student():
 
@@ -194,8 +178,6 @@ def update_student():
     print("Student record updated successfully!")
 
 
-# ---------------- DELETE STUDENT ----------------
-
 def delete_student():
 
     roll_no = int(input("Enter Roll Number: "))
@@ -206,9 +188,6 @@ def delete_student():
         print("Student deleted successfully!")
     else:
         print("Student not found!")
-
-
-# ---------------- MAIN MENU ----------------
 
 while True:
 
